@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practice Test 1 - Hero Prep</title>
+  <title>JKSSB Constable Mock 1 - Hero Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@
     }
     .progress-fill {
       height: 100%;
-      width: 20%;
+      width: 1%;
       background: linear-gradient(90deg, var(--accent-cyan), var(--accent-yellow));
       transition: width 0.25s ease;
     }
@@ -109,18 +109,19 @@
     }
     .palette {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 16px;
     }
     .pill {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
       border: 2px solid #000;
       background: var(--surface);
       color: var(--text-muted);
       font-weight: 700;
+      font-size: 0.8rem;
       cursor: pointer;
       box-shadow: 2px 2px 0 #000;
     }
@@ -304,10 +305,10 @@
 <body>
   <header>
     <div class="header-left">
-      <a class="back-btn" href="index.html">← Home</a>
-      <h1>Practice Test 1</h1>
+      <a class="back-btn" href="constable.html">← Mock Hub</a>
+      <h1>Constable Mock 1</h1>
     </div>
-    <div class="timer" id="timer">⏱️ 05:00</div>
+    <div class="timer" id="timer">⏱️ 120:00</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progress-fill"></div>
@@ -318,7 +319,8 @@
 
     <div class="card" id="quiz-box">
       <div class="meta">
-        <span id="progress">Question 1 of 5</span>
+        <span id="progress">Question 1 of 100</span>
+        <span id="section-tag">General English</span>
         <span>+2 Correct • -0.5 Wrong</span>
       </div>
       <p class="question" id="question-text"></p>
@@ -338,15 +340,208 @@
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="contact.html">Contact</a>
-    <p> Made with 💙 by avinash </p>
+    <p>Made with 💙 by avinash</p>
   </footer>
+
   <script src="question.js"></script>
   <script>
-    // Old sample questions array deleted; using the 100 Constable questions instead
-    const questions = CONSTABLE_MOCK_1;
+    const questions = Array.isArray(window.CONSTABLE_MOCK_1) ? CONSTABLE_MOCK_1 : [];
+    const userAnswers = new Array(questions.length).fill(null);
+    let currentIndex = 0;
+    let timeLeft = 120 * 60; // 120 minutes for 100 questions
+    let submitted = false;
 
-    // Keep the rest of your existing quiz engine below this line
+    const timerEl = document.getElementById("timer");
+    const progressFillEl = document.getElementById("progress-fill");
+    const paletteEl = document.getElementById("palette");
+    const quizBoxEl = document.getElementById("quiz-box");
+    const resultBoxEl = document.getElementById("result-box");
+    const progressEl = document.getElementById("progress");
+    const sectionTagEl = document.getElementById("section-tag");
+    const questionTextEl = document.getElementById("question-text");
+    const optionsBoxEl = document.getElementById("options-box");
+    const prevBtnEl = document.getElementById("prev-btn");
+    const nextBtnEl = document.getElementById("next-btn");
+
+    if (!questions.length) {
+      questionTextEl.textContent = "Error: Could not load CONSTABLE_MOCK_1 from question.js. Check that question.js is in the same folder.";
+    } else {
+      buildPalette();
+      renderQuestion();
+    }
+
+    function buildPalette() {
+      paletteEl.innerHTML = "";
+      questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill";
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        paletteEl.appendChild(btn);
+      });
+      updatePalette();
+    }
+
+    function updatePalette() {
+      const pills = paletteEl.querySelectorAll(".pill");
+      pills.forEach((pill, idx) => {
+        pill.classList.remove("active", "answered");
+        if (idx === currentIndex) pill.classList.add("active");
+        else if (userAnswers[idx] !== null) pill.classList.add("answered");
+      });
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIndex];
+      if (!item) return;
+
+      progressEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      sectionTagEl.textContent = item.section || "General";
+      questionTextEl.textContent = `${currentIndex + 1}. ${item.q}`;
+
+      const pct = ((currentIndex + 1) / questions.length) * 100;
+      progressFillEl.style.width = `${pct}%`;
+
+      optionsBoxEl.innerHTML = "";
+      item.options.forEach((optText, optIdx) => {
+        const label = document.createElement("label");
+        label.className = "option" + (userAnswers[currentIndex] === optIdx ? " selected" : "");
+
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = `q_${currentIndex}`;
+        input.checked = userAnswers[currentIndex] === optIdx;
+        input.onchange = () => {
+          userAnswers[currentIndex] = optIdx;
+          renderQuestion();
+        };
+
+        const span = document.createElement("span");
+        span.textContent = optText;
+
+        label.appendChild(input);
+        label.appendChild(span);
+        optionsBoxEl.appendChild(label);
+      });
+
+      prevBtnEl.disabled = currentIndex === 0;
+      nextBtnEl.disabled = currentIndex === questions.length - 1;
+      updatePalette();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < questions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    }
+
+    function saveScoreToLeaderboard(score, maxScore, accuracy) {
+      try {
+        const key = "heroPrep_constable_leaderboard";
+        const existing = JSON.parse(localStorage.getItem(key) || "[]");
+        existing.push({
+          score,
+          maxScore,
+          accuracy,
+          date: new Date().toLocaleDateString("en-IN")
+        });
+        existing.sort((a, b) => b.score - a.score);
+        localStorage.setItem(key, JSON.stringify(existing.slice(0, 20)));
+      } catch (e) {
+        // Ignore storage errors in restricted modes
+      }
+    }
+
+    function submitTest() {
+      if (submitted || !questions.length) return;
+      submitted = true;
+      clearInterval(timerInterval);
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unattemptedCount = 0;
+
+      questions.forEach((q, idx) => {
+        if (userAnswers[idx] === null) unattemptedCount++;
+        else if (userAnswers[idx] === q.answer) correctCount++;
+        else wrongCount++;
+      });
+
+      const score = Number((correctCount * 2 - wrongCount * 0.5).toFixed(2));
+      const maxScore = questions.length * 2;
+      const attempted = correctCount + wrongCount;
+      const accuracy = attempted > 0 ? Math.round((correctCount / attempted) * 100) : 0;
+
+      saveScoreToLeaderboard(score, maxScore, accuracy);
+
+      let rankTitle = "CADET ROOKIE";
+      if (score >= 150) rankTitle = "COMMISSIONED COMMANDER";
+      else if (score >= 120) rankTitle = "FRONTIER VANGUARD";
+      else if (score >= 90) rankTitle = "FIELD OPERATIVE";
+
+      quizBoxEl.style.display = "none";
+      paletteEl.style.display = "none";
+      resultBoxEl.style.display = "block";
+
+      let reviewHtml = "";
+      questions.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.answer;
+        const statusClass = isCorrect ? "correct" : "wrong";
+        const chosenLabel = chosen === null ? "Not Attempted" : q.options[chosen];
+        reviewHtml += `
+          <div class="review-item">
+            <div><strong>Q${idx + 1}.</strong> ${q.q}</div>
+            <div class="${statusClass}">Your Answer: ${chosenLabel}</div>
+            <div class="correct">Correct Answer: ${q.options[q.answer]}</div>
+            <div class="explanation-box">${q.explanation || ""}</div>
+          </div>
+        `;
+      });
+
+      resultBoxEl.innerHTML = `
+        <div class="rank-banner">
+          <div>MOCK EVALUATION COMPLETE</div>
+          <div class="rank-title">${rankTitle}</div>
+          <div>Score: <strong>${score} / ${maxScore}</strong></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-box"><strong>${correctCount}</strong><span>Correct</span></div>
+          <div class="stat-box"><strong>${wrongCount}</strong><span>Wrong</span></div>
+          <div class="stat-box"><strong>${accuracy}%</strong><span>Accuracy</span></div>
+        </div>
+        <div class="result-actions">
+          <button class="action-btn btn-primary" onclick="location.reload()">Retake Mock ↻</button>
+          <a class="action-btn btn-secondary" href="constable.html">Back to Hub</a>
+        </div>
+        <h3>Detailed Question Review (${unattemptedCount} Unattempted)</h3>
+        ${reviewHtml}
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    const timerInterval = setInterval(() => {
+      if (submitted) return;
+      timeLeft--;
+      const mins = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
+      const secs = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
+      timerEl.textContent = `⏱️ ${mins}:${secs}`;
+      if (timeLeft <= 0) {
+        submitTest();
+      }
+    }, 1000);
   </script>
-
 </body>
 </html>
