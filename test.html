@@ -305,10 +305,10 @@
 <body>
   <header>
     <div class="header-left">
-      <a class="back-btn" href="constable.html">← Mock Hub</a>
+      <a class="back-btn" href="constable.html">Back to Hub</a>
       <h1>Constable Mock 1</h1>
     </div>
-    <div class="timer" id="timer">⏱️ 120:00</div>
+    <div class="timer" id="timer">120:00</div>
   </header>
   <div class="progress-track">
     <div class="progress-fill" id="progress-fill"></div>
@@ -321,14 +321,14 @@
       <div class="meta">
         <span id="progress">Question 1 of 100</span>
         <span id="section-tag">General English</span>
-        <span>+2 Correct • -0.5 Wrong</span>
+        <span>+2 Correct | -0.5 Wrong</span>
       </div>
       <p class="question" id="question-text"></p>
       <div id="options-box"></div>
       <div class="controls">
-        <button class="action-btn btn-secondary" id="prev-btn" onclick="prevQuestion()">← Back</button>
-        <button class="action-btn btn-primary" id="next-btn" onclick="nextQuestion()">Next →</button>
-        <button class="action-btn btn-submit" id="submit-btn" onclick="submitTest()">Submit Test ⚡</button>
+        <button class="action-btn btn-secondary" id="prev-btn" onclick="prevQuestion()">Back</button>
+        <button class="action-btn btn-primary" id="next-btn" onclick="nextQuestion()">Next</button>
+        <button class="action-btn btn-submit" id="submit-btn" onclick="submitTest()">Submit Test</button>
       </div>
     </div>
 
@@ -340,15 +340,15 @@
     <a href="about.html">About</a>
     <a href="privacy.html">Privacy Policy</a>
     <a href="contact.html">Contact</a>
-    <p>Made with 💙 by avinash</p>
+    <p>Made with love by avinash</p>
   </footer>
 
   <script src="question.js"></script>
   <script>
-    const questions = typeof CONSTABLE_MOCK_1 !== "undefined" && Array.isArray(CONSTABLE_MOCK_1) ? CONSTABLE_MOCK_1 : [];
+    const questions = Array.isArray(window.CONSTABLE_MOCK_1) ? window.CONSTABLE_MOCK_1 : [];
     const userAnswers = new Array(questions.length).fill(null);
     let currentIndex = 0;
-    let timeLeft = 120 * 60; // 120 minutes for 100 questions
+    let timeLeft = 120 * 60;
     let submitted = false;
 
     const timerEl = document.getElementById("timer");
@@ -364,7 +364,7 @@
     const nextBtnEl = document.getElementById("next-btn");
 
     if (!questions.length) {
-      questionTextEl.textContent = "Error: Could not load CONSTABLE_MOCK_1 from question.js. Check that question.js is in the same folder.";
+      questionTextEl.textContent = "Error: question.js did not load CONSTABLE_MOCK_1. Verify question.js is in the same directory as test.html.";
     } else {
       buildPalette();
       renderQuestion();
@@ -399,12 +399,12 @@
       const item = questions[currentIndex];
       if (!item) return;
 
-      progressEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      progressEl.textContent = "Question " + (currentIndex + 1) + " of " + questions.length;
       sectionTagEl.textContent = item.section || "General";
-      questionTextEl.textContent = `${currentIndex + 1}. ${item.q}`;
+      questionTextEl.textContent = (currentIndex + 1) + ". " + item.q;
 
       const pct = ((currentIndex + 1) / questions.length) * 100;
-      progressFillEl.style.width = `${pct}%`;
+      progressFillEl.style.width = pct + "%";
 
       optionsBoxEl.innerHTML = "";
       item.options.forEach((optText, optIdx) => {
@@ -413,7 +413,7 @@
 
         const input = document.createElement("input");
         input.type = "radio";
-        input.name = `q_${currentIndex}`;
+        input.name = "q_" + currentIndex;
         input.checked = userAnswers[currentIndex] === optIdx;
         input.onchange = () => {
           userAnswers[currentIndex] = optIdx;
@@ -501,34 +501,33 @@
         const isCorrect = chosen === q.answer;
         const statusClass = isCorrect ? "correct" : "wrong";
         const chosenLabel = chosen === null ? "Not Attempted" : q.options[chosen];
-        reviewHtml += `
-          <div class="review-item">
-            <div><strong>Q${idx + 1}.</strong> ${q.q}</div>
-            <div class="${statusClass}">Your Answer: ${chosenLabel}</div>
-            <div class="correct">Correct Answer: ${q.options[q.answer]}</div>
-            <div class="explanation-box">${q.explanation || ""}</div>
-          </div>
-        `;
+        reviewHtml +=
+          '<div class="review-item">' +
+          '<div><strong>Q' + (idx + 1) + '.</strong> ' + q.q + '</div>' +
+          '<div class="' + statusClass + '">Your Answer: ' + chosenLabel + '</div>' +
+          '<div class="correct">Correct Answer: ' + q.options[q.answer] + '</div>' +
+          '<div class="explanation-box">' + (q.explanation || "") + '</div>' +
+          '</div>';
       });
 
-      resultBoxEl.innerHTML = `
-        <div class="rank-banner">
-          <div>MOCK EVALUATION COMPLETE</div>
-          <div class="rank-title">${rankTitle}</div>
-          <div>Score: <strong>${score} / ${maxScore}</strong></div>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-box"><strong>${correctCount}</strong><span>Correct</span></div>
-          <div class="stat-box"><strong>${wrongCount}</strong><span>Wrong</span></div>
-          <div class="stat-box"><strong>${accuracy}%</strong><span>Accuracy</span></div>
-        </div>
-        <div class="result-actions">
-          <button class="action-btn btn-primary" onclick="location.reload()">Retake Mock ↻</button>
-          <a class="action-btn btn-secondary" href="constable.html">Back to Hub</a>
-        </div>
-        <h3>Detailed Question Review (${unattemptedCount} Unattempted)</h3>
-        ${reviewHtml}
-      `;
+      resultBoxEl.innerHTML =
+        '<div class="rank-banner">' +
+        '<div>MOCK EVALUATION COMPLETE</div>' +
+        '<div class="rank-title">' + rankTitle + '</div>' +
+        '<div>Score: <strong>' + score + ' / ' + maxScore + '</strong></div>' +
+        '</div>' +
+        '<div class="stat-grid">' +
+        '<div class="stat-box"><strong>' + correctCount + '</strong><span>Correct</span></div>' +
+        '<div class="stat-box"><strong>' + wrongCount + '</strong><span>Wrong</span></div>' +
+        '<div class="stat-box"><strong>' + accuracy + '%</strong><span>Accuracy</span></div>' +
+        '</div>' +
+        '<div class="result-actions">' +
+        '<button class="action-btn btn-primary" onclick="location.reload()">Retake Mock</button>' +
+        '<a class="action-btn btn-secondary" href="constable.html">Back to Hub</a>' +
+        '</div>' +
+        '<h3>Detailed Question Review (' + unattemptedCount + ' Unattempted)</h3>' +
+        reviewHtml;
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -537,7 +536,7 @@
       timeLeft--;
       const mins = String(Math.floor(Math.max(0, timeLeft) / 60)).padStart(2, "0");
       const secs = String(Math.max(0, timeLeft) % 60).padStart(2, "0");
-      timerEl.textContent = `⏱️ ${mins}:${secs}`;
+      timerEl.textContent = mins + ":" + secs;
       if (timeLeft <= 0) {
         submitTest();
       }
