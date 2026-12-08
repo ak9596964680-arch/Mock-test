@@ -3,88 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exam Mock Tests</title>
+  <title>HERO PREP // Next-Gen Mock Tests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-dark: #0b0f19;
+      --surface: #131b2e;
+      --accent-yellow: #facc15;
+      --accent-red: #f43f5e;
+      --accent-cyan: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+    * {
+      box-sizing: border-box;
+    }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Space Grotesk', sans-serif;
       margin: 0;
       padding: 0;
-      background: #f5f7fa;
-      color: #1f2937;
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(rgba(56, 189, 248, 0.14) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      color: var(--text-main);
     }
     header {
-      background: #1e3a8a;
-      color: #ffffff;
-      padding: 24px 16px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border-bottom: 3px solid var(--accent-yellow);
+      padding: 36px 16px 32px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      transform: rotate(-2deg);
+      margin-bottom: 12px;
     }
     header h1 {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.06em;
+      font-size: 2.7rem;
       margin: 0 0 8px;
-      font-size: 1.6rem;
+      color: var(--accent-yellow);
+      text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
     }
     header p {
-      margin: 0;
-      opacity: 0.9;
-      font-size: 0.95rem;
+      margin: 0 auto;
+      max-width: 520px;
+      color: #cbd5e1;
+      font-size: 1rem;
     }
     main {
-      max-width: 720px;
-      margin: 24px auto;
+      max-width: 760px;
+      margin: 32px auto;
       padding: 0 16px;
     }
+    .section-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
     .card {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      background: var(--surface);
+      border: 3px solid #000;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 6px 6px 0 var(--accent-cyan);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--accent-yellow);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent-cyan);
+      border: 1.5px solid var(--accent-cyan);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
     .card h2 {
-      margin-top: 0;
-      font-size: 1.2rem;
+      margin: 0;
+      font-size: 1.35rem;
+      color: #fff;
+    }
+    .stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 12px 0 18px;
     }
     .btn {
       display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
+      background: var(--accent-yellow);
+      color: #090d16;
       text-decoration: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-weight: 600;
-      margin-top: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      border: 2.5px solid #000;
+      box-shadow: 4px 4px 0 #000;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: transform 0.1s ease;
+    }
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #000;
     }
     footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 32px 16px;
       font-size: 0.85rem;
-      color: #6b7280;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 40px;
     }
     footer a {
-      color: #2563eb;
+      color: var(--accent-cyan);
       text-decoration: none;
-      margin: 0 8px;
+      margin: 0 10px;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Free Online Mock Tests</h1>
-    <p>Timed practice tests with instant scores and detailed explanations</p>
+    <div class="badge">⚡ Season 01 • Live</div>
+    <h1>HERO PREP ARENA</h1>
+    <p>Timed mock battles, instant XP scorecards, and zero-fluff explanations built for exam grinders.</p>
   </header>
 
   <main>
+    <div class="section-label">Active Missions</div>
     <div class="card">
-      <h2>Sample Practice Test 1</h2>
-      <p>5 Questions • 5 Minutes • Negative Marking Enabled</p>
-      <a class="btn" href="test.html">Start Mock Test</a>
+      <div class="card-top">
+        <h2>Mission 01: Origin Trial</h2>
+        <span class="tag">Starter Quest</span>
+      </div>
+      <div class="stats">
+        <span>🎯 5 Questions</span>
+        <span>⏱️ 5 Mins</span>
+        <span>⚔️ +2 / -0.5 Marking</span>
+      </div>
+      <a class="btn" href="test.html">Enter Arena →</a>
     </div>
   </main>
 
   <footer>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html">Arena</a>
+    <a href="about.html">Lore</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="contact.html">Comms</a>
   </footer>
 </body>
 </html>
