@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mission 01: Origin Trial // HERO PREP ARENA</title>
+  <title>Practice Test 1 - Hero Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
@@ -113,8 +113,6 @@
     .pill.active {
       background: var(--accent-yellow);
       color: #090d16;
-      transform: translate(-1px, -1px);
-      box-shadow: 3px 3px 0 #000;
     }
     .card {
       background: var(--surface);
@@ -133,7 +131,6 @@
       color: var(--accent-cyan);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
       margin-bottom: 12px;
     }
     .question {
@@ -153,11 +150,6 @@
       margin-bottom: 12px;
       cursor: pointer;
       box-shadow: 3px 3px 0 #000;
-      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-    .option:hover {
-      border-color: var(--accent-cyan);
-      transform: translate(-1px, -1px);
     }
     .option.selected {
       background: rgba(250, 204, 21, 0.16);
@@ -184,7 +176,6 @@
       font-weight: 700;
       font-size: 0.92rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       cursor: pointer;
       box-shadow: 3px 3px 0 #000;
     }
@@ -271,8 +262,8 @@
 <body>
   <header>
     <div class="header-left">
-      <a class="back-link" href="index.html">← Arena</a>
-      <h1>Mission 01: Origin Trial</h1>
+      <a class="back-link" href="index.html">← Home</a>
+      <h1>Practice Test 1</h1>
     </div>
     <div class="timer" id="timer">05:00</div>
   </header>
@@ -285,16 +276,16 @@
 
     <div class="card" id="quiz-box">
       <div class="meta">
-        <span id="progress">Encounter 1 of 5</span>
-        <span>+2 XP Correct • -0.5 XP Wrong</span>
+        <span id="progress">Question 1 of 5</span>
+        <span>+2 Correct • -0.5 Wrong</span>
       </div>
       <p class="question" id="question-text"></p>
       <div id="options-box"></div>
       <div class="controls">
-        <button class="action-btn btn-secondary" id="prev-btn" onclick="prevQuestion()">← Prev</button>
+        <button class="action-btn btn-secondary" id="prev-btn" onclick="prevQuestion()">← Back</button>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button class="action-btn btn-primary" id="next-btn" onclick="nextQuestion()">Next →</button>
-          <button class="action-btn btn-submit" id="submit-btn" onclick="submitTest()">Finish Mission ⚡</button>
+          <button class="action-btn btn-submit" id="submit-btn" onclick="submitTest()">Submit Test ⚡</button>
         </div>
       </div>
     </div>
@@ -308,13 +299,13 @@
         q: "1. What is the capital city of India?",
         options: ["Mumbai", "New Delhi", "Kolkata", "Chennai"],
         answer: 1,
-        explanation: "New Delhi is the seat of India's central government and capital city."
+        explanation: "New Delhi is the capital city of India."
       },
       {
-        q: "2. Which planet is known as the Red Planet?",
+        q: "2. Which planet is called the Red Planet?",
         options: ["Venus", "Jupiter", "Mars", "Saturn"],
         answer: 2,
-        explanation: "Iron oxide (rust) on Mars's surface gives it a reddish appearance."
+        explanation: "Mars looks red because of iron oxide (rust) on its surface."
       },
       {
         q: "3. What is 15 multiplied by 4?",
@@ -323,16 +314,16 @@
         explanation: "15 x 4 = 60."
       },
       {
-        q: "4. Which gas do plants absorb during photosynthesis?",
+        q: "4. Which gas do plants take in to make food?",
         options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
         answer: 2,
-        explanation: "Plants take in carbon dioxide and water using sunlight to make glucose."
+        explanation: "Plants use carbon dioxide, water, and sunlight to make food."
       },
       {
-        q: "5. How many days are in a standard non-leap year?",
+        q: "5. How many days are in a normal year?",
         options: ["364", "365", "366", "360"],
         answer: 1,
-        explanation: "A standard year has 365 days; a leap year adds one extra day in February."
+        explanation: "A normal year has 365 days. A leap year has 366 days."
       }
     ];
 
@@ -380,7 +371,7 @@
     function renderQuestion() {
       const item = questions[currentIndex];
       document.getElementById("progress").textContent =
-        `Encounter ${currentIndex + 1} of ${questions.length}`;
+        `Question ${currentIndex + 1} of ${questions.length}`;
       document.getElementById("progress-fill").style.width =
         `${((currentIndex + 1) / questions.length) * 100}%`;
       document.getElementById("question-text").textContent = item.q;
@@ -437,21 +428,21 @@
 
         if (userAns === null) {
           unanswered++;
-          statusText = `<span class="wrong">Skipped (0 XP)</span>`;
+          statusText = `<span class="wrong">Skipped (0)</span>`;
         } else if (userAns === item.answer) {
           correct++;
           score += 2;
-          statusText = `<span class="correct">Critical Hit (+2 XP)</span>`;
+          statusText = `<span class="correct">Correct (+2)</span>`;
         } else {
           wrong++;
           score -= 0.5;
-          statusText = `<span class="wrong">Missed (-0.5 XP)</span>`;
+          statusText = `<span class="wrong">Wrong (-0.5)</span>`;
         }
 
         reviewHtml += `
           <div class="review-item">
             <div><strong>${item.q}</strong> — ${statusText}</div>
-            <div style="margin-top: 6px;">Your pick: <strong>${userAns === null ? "None" : item.options[userAns]}</strong></div>
+            <div style="margin-top: 6px;">Your answer: <strong>${userAns === null ? "None" : item.options[userAns]}</strong></div>
             <div>Right answer: <span class="correct">${item.options[item.answer]}</span></div>
             <div class="explanation-box">💡 ${item.explanation}</div>
           </div>
@@ -460,9 +451,9 @@
 
       const maxScore = questions.length * 2;
       const pct = (score / maxScore) * 100;
-      let rank = "ROOKIE CADET";
-      if (pct >= 80) rank = "S-TIER AVENGER ⚡";
-      else if (pct >= 50) rank = "NIGHT VIGILANTE 🦇";
+      let rank = "STARTER HERO";
+      if (pct >= 80) rank = "SUPER HERO ⚡";
+      else if (pct >= 50) rank = "RISING HERO 🔥";
 
       document.getElementById("palette").style.display = "none";
       document.getElementById("quiz-box").style.display = "none";
@@ -470,20 +461,20 @@
       resultBox.style.display = "block";
       resultBox.innerHTML = `
         <div class="rank-banner">
-          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #38bdf8; font-weight: 700;">Mission Debrief</div>
+          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #38bdf8; font-weight: 700;">Your Result</div>
           <div class="rank-title">${rank}</div>
-          <div style="font-size: 1.15rem; font-weight: 700;">Total XP: ${score} / ${maxScore}</div>
+          <div style="font-size: 1.15rem; font-weight: 700;">Score: ${score} / ${maxScore}</div>
         </div>
         <div class="stat-grid">
-          <div class="stat-box"><strong class="correct">${correct}</strong><span>Hits</span></div>
-          <div class="stat-box"><strong class="wrong">${wrong}</strong><span>Misses</span></div>
+          <div class="stat-box"><strong class="correct">${correct}</strong><span>Correct</span></div>
+          <div class="stat-box"><strong class="wrong">${wrong}</strong><span>Wrong</span></div>
           <div class="stat-box"><strong>${unanswered}</strong><span>Skipped</span></div>
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px;">
-          <button class="action-btn btn-submit" onclick="location.reload()">Replay Mission ↻</button>
-          <a href="index.html" class="action-btn btn-primary" style="text-decoration: none; display: inline-block;">Back to Arena</a>
+          <button class="action-btn btn-submit" onclick="location.reload()">Try Again ↻</button>
+          <a href="index.html" class="action-btn btn-primary" style="text-decoration: none; display: inline-block;">Back to Home</a>
         </div>
-        <h3 style="margin-bottom: 8px;">Battle Log & Explanations</h3>
+        <h3 style="margin-bottom: 8px;">Answers & Explanations</h3>
         ${reviewHtml}
       `;
     }
