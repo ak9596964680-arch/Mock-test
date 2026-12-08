@@ -345,7 +345,7 @@
 
   <script src="question.js"></script>
   <script>
-    const questions = Array.isArray(window.CONSTABLE_MOCK_1) ? CONSTABLE_MOCK_1 : [];
+    const questions = typeof CONSTABLE_MOCK_1 !== "undefined" && Array.isArray(CONSTABLE_MOCK_1) ? CONSTABLE_MOCK_1 : [];
     const userAnswers = new Array(questions.length).fill(null);
     let currentIndex = 0;
     let timeLeft = 120 * 60; // 120 minutes for 100 questions
