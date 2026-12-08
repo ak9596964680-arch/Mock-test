@@ -1,14 +1,12 @@
-const CONSTABLE_MOCK_1 = [
-  // ==========================================
+window.CONSTABLE_MOCK_1 = [
   // SECTION A: GENERAL ENGLISH (Q1 - Q25)
-  // ==========================================
   {
     id: 1,
     section: "General English",
     q: "Fill in the blanks with suitable articles: She bought ___ umbrella and ___ pair of shoes from the market.",
     options: ["an, the", "a, an", "an, a", "the, the"],
     answer: 2,
-    explanation: "'Umbrella' begins with a vowel sound (/ʌ/), so 'an'; 'pair of shoes' begins with a consonant sound (/p/), so 'a'."
+    explanation: "'Umbrella' begins with a vowel sound, so 'an'; 'pair of shoes' begins with a consonant sound, so 'a'."
   },
   {
     id: 2,
@@ -24,7 +22,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Identify the type of the clause 'that he is honest' in: I know that he is honest.",
     options: ["Noun clause", "Principal clause", "Adverb clause", "Adjective clause"],
     answer: 0,
-    explanation: "It acts as the direct object of the transitive verb 'know' ('know what?' -> 'that he is honest')."
+    explanation: "It acts as the direct object of the transitive verb 'know'."
   },
   {
     id: 4,
@@ -32,7 +30,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Identify the type of the clause 'who lives next door' in: The man who lives next door is a doctor.",
     options: ["Noun clause", "Adverb clause", "Adjective clause", "Principal clause"],
     answer: 2,
-    explanation: "It qualifies the noun phrase 'The man', functioning as an adjective (relative) clause."
+    explanation: "It modifies the noun phrase 'The man', functioning as an adjective clause."
   },
   {
     id: 5,
@@ -72,7 +70,7 @@ const CONSTABLE_MOCK_1 = [
     q: "By next June, he ___ his degree.",
     options: ["completed", "has completed", "will have completed", "will complete"],
     answer: 2,
-    explanation: "'By next June' indicates an action completed before a specific future time -> future perfect tense."
+    explanation: "'By next June' indicates an action completed before a future point -> future perfect tense."
   },
   {
     id: 10,
@@ -88,7 +86,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Find the part that contains an error: 'He do not / know the answer / to this question / asked by the teacher'",
     options: ["He do not", "know the answer", "to this question", "asked by the teacher"],
     answer: 0,
-    explanation: "Third-person singular subject 'He' requires 'does not' instead of 'do not'."
+    explanation: "Third-person singular 'He' requires 'does not'."
   },
   {
     id: 12,
@@ -109,7 +107,7 @@ const CONSTABLE_MOCK_1 = [
       "\"Where are you going?\" asked Rina."
     ],
     answer: 3,
-    explanation: "The question mark belongs inside the quotation marks, followed by lowercase 'asked Rina.'"
+    explanation: "The question mark stays inside the quotation marks, followed by lowercase 'asked Rina.'"
   },
   {
     id: 14,
@@ -122,7 +120,7 @@ const CONSTABLE_MOCK_1 = [
       "I bought apples oranges, and bananas from the market."
     ],
     answer: 0,
-    explanation: "Items in a series are separated cleanly by commas."
+    explanation: "Items in a list are separated by commas."
   },
   {
     id: 15,
@@ -138,7 +136,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Select the synonym of the word: Ancient",
     options: ["Archaic", "Concise", "Beginner", "Opaque"],
     answer: 0,
-    explanation: "Both 'ancient' and 'archaic' refer to things belonging to a very old/former era."
+    explanation: "Both 'ancient' and 'archaic' refer to things belonging to a very old era."
   },
   {
     id: 17,
@@ -170,7 +168,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Select the related word: Hot : Cold :: Day : ?",
     options: ["Light", "Morning", "Night", "Sun"],
     answer: 2,
-    explanation: "Antonym pair: Hot is opposite to Cold, just as Day is opposite to Night."
+    explanation: "Opposite pair: Hot is opposite to Cold, just as Day is opposite to Night."
   },
   {
     id: 21,
@@ -178,7 +176,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Select the related word: Pen : Write :: Knife : ?",
     options: ["Cut", "Kitchen", "Steel", "Sharp"],
     answer: 0,
-    explanation: "Tool-to-function relationship: a pen is used to write; a knife is used to cut."
+    explanation: "Tool-to-function pair: a pen is used to write; a knife is used to cut."
   },
   {
     id: 22,
@@ -191,7 +189,7 @@ const CONSTABLE_MOCK_1 = [
       "To say exactly the right thing"
     ],
     answer: 2,
-    explanation: "'A blessing in disguise' refers to an apparent misfortune that eventually has good results."
+    explanation: "An apparent setback that turns out to be beneficial."
   },
   {
     id: 23,
@@ -204,7 +202,7 @@ const CONSTABLE_MOCK_1 = [
       "To start a conversation in an awkward situation"
     ],
     answer: 3,
-    explanation: "'Break the ice' means to relieve tension and initiate conversation."
+    explanation: "'Break the ice' means to ease tension and begin talking."
   },
   {
     id: 24,
@@ -212,7 +210,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Fill in the blank: He is good ___ mathematics.",
     options: ["in", "with", "on", "at"],
     answer: 3,
-    explanation: "Standard preposition collocation is 'good at' a subject or skill."
+    explanation: "Standard preposition collocation is 'good at'."
   },
   {
     id: 25,
@@ -223,9 +221,7 @@ const CONSTABLE_MOCK_1 = [
     explanation: "Standard preposition collocation is 'afraid of'."
   },
 
-  // ==========================================
-  // SECTION B: GENERAL KNOWLEDGE — INDIA & WORLD (Q26 - Q45)
-  // ==========================================
+  // SECTION B: GENERAL KNOWLEDGE - INDIA & WORLD (Q26 - Q45)
   {
     id: 26,
     section: "General Knowledge",
@@ -240,7 +236,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Who was the Prime Minister of Britain at the time of India's independence in 1947?",
     options: ["Winston Churchill", "Clement Attlee", "Ramsay MacDonald", "Neville Chamberlain"],
     answer: 1,
-    explanation: "Clement Attlee of the Labour Party was Prime Minister of the UK when India gained independence in August 1947."
+    explanation: "Clement Attlee of the Labour Party was Prime Minister of the UK in August 1947."
   },
   {
     id: 28,
@@ -293,7 +289,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Where is the secretariat/headquarters of the UNFCCC located?",
     options: ["Geneva, Switzerland", "Bonn, Germany", "Nairobi, Kenya", "Vienna, Austria"],
     answer: 1,
-    explanation: "The United Nations Framework Convention on Climate Change (UNFCCC) secretariat is in Bonn, Germany."
+    explanation: "The UNFCCC secretariat is located in Bonn, Germany."
   },
   {
     id: 34,
@@ -346,7 +342,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which of the following is a Kharif crop in India?",
     options: ["Wheat", "Gram", "Paddy (Rice)", "Mustard"],
     answer: 2,
-    explanation: "Paddy (rice) is a major Kharif crop sown at the onset of the monsoon; wheat, gram, and mustard are Rabi crops."
+    explanation: "Paddy (rice) is a major Kharif crop; wheat, gram, and mustard are Rabi crops."
   },
   {
     id: 40,
@@ -383,7 +379,7 @@ const CONSTABLE_MOCK_1 = [
       "Urban metro rail expansion in Tier-1 cities"
     ],
     answer: 1,
-    explanation: "PM Vishwakarma supports traditional artisans and craftspeople with training, toolkits, collateral-free credit, and market linkage."
+    explanation: "PM Vishwakarma supports traditional artisans and craftspeople with training, toolkits, credit, and market linkage."
   },
   {
     id: 44,
@@ -402,16 +398,14 @@ const CONSTABLE_MOCK_1 = [
     explanation: "Skyroot Aerospace's Vikram-1 successfully placed payloads into Low Earth Orbit on 18 July 2026."
   },
 
-  // ==========================================
   // SECTION C: J&K SPECIFIC GK (Q46 - Q55)
-  // ==========================================
   {
     id: 46,
     section: "J&K Specific GK",
     q: "According to Census 2011, which is the least populous district in the Union Territory of Jammu & Kashmir?",
     options: ["Ramban", "Shopian", "Kishtwar", "Ganderbal"],
     answer: 2,
-    explanation: "Kishtwar (population ~2.30 lakh in Census 2011) is the least populous district in J&K UT."
+    explanation: "Kishtwar is the least populous district among the 20 districts of J&K UT."
   },
   {
     id: 47,
@@ -440,7 +434,7 @@ const CONSTABLE_MOCK_1 = [
       "Peace, prosperity, and justice"
     ],
     answer: 1,
-    explanation: "The three white stripes represented the three regions of Jammu, Kashmir, and Ladakh."
+    explanation: "The three white stripes represented Jammu, Kashmir, and Ladakh."
   },
   {
     id: 50,
@@ -448,20 +442,20 @@ const CONSTABLE_MOCK_1 = [
     q: "Which of the following is a major tributary of the Chenab River?",
     options: ["Lidder", "Sind", "Marusudar", "Pohru"],
     answer: 2,
-    explanation: "Marusudar (in Kishtwar) is the largest right-bank tributary of the Chenab; Lidder, Sind, and Pohru feed the Jhelum."
+    explanation: "Marusudar (in Kishtwar) is a major tributary of the Chenab; Lidder, Sind, and Pohru are tributaries of the Jhelum."
   },
   {
     id: 51,
     section: "J&K Specific GK",
     q: "What is the latitudinal extent of Jammu & Kashmir?",
     options: [
-      "32°17' N to 37°05' N",
-      "28°15' N to 34°10' N",
-      "30°05' N to 35°40' N",
-      "34°10' N to 38°20' N"
+      "32 deg 17' N to 37 deg 05' N",
+      "28 deg 15' N to 34 deg 10' N",
+      "30 deg 05' N to 35 deg 40' N",
+      "34 deg 10' N to 38 deg 20' N"
     ],
     answer: 0,
-    explanation: "Jammu & Kashmir lies between 32°17' N and 37°05' N latitude."
+    explanation: "Jammu & Kashmir lies between 32 deg 17' N and 37 deg 05' N latitude."
   },
   {
     id: 52,
@@ -501,16 +495,14 @@ const CONSTABLE_MOCK_1 = [
     explanation: "Dumhal is performed on festive occasions by men of the Wattal community in Kashmir."
   },
 
-  // ==========================================
   // SECTION D: NUMERICAL & REASONING ABILITY (Q56 - Q80)
-  // ==========================================
   {
     id: 56,
     section: "Numerical & Reasoning",
     q: "What is the smallest number that should be added to 1792 so that the sum is exactly divisible by 11?",
     options: ["6", "2", "1", "5"],
     answer: 2,
-    explanation: "1792 ÷ 11 gives remainder 10; adding 1 gives 1793 (11 × 163), which is divisible by 11."
+    explanation: "1792 / 11 leaves remainder 10; adding 1 gives 1793 (11 x 163)."
   },
   {
     id: 57,
@@ -534,7 +526,7 @@ const CONSTABLE_MOCK_1 = [
     q: "A car travels 400 km at a uniform speed of 50 km/h. The time taken is:",
     options: ["8 hours", "3 hours", "7 hours", "13 hours"],
     answer: 0,
-    explanation: "Time = Distance / Speed = 400 / 50 = 8 hours."
+    explanation: "Time = 400 / 50 = 8 hours."
   },
   {
     id: 60,
@@ -542,7 +534,7 @@ const CONSTABLE_MOCK_1 = [
     q: "A man covers a certain distance at 40 km/h and returns the same distance at 10 km/h. His average speed for the whole journey is:",
     options: ["11 km/h", "16 km/h", "19 km/h", "14 km/h"],
     answer: 1,
-    explanation: "Average speed = (2 × 40 × 10) / (40 + 10) = 800 / 50 = 16 km/h."
+    explanation: "Average speed = (2 x 40 x 10) / (40 + 10) = 800 / 50 = 16 km/h."
   },
   {
     id: 61,
@@ -550,7 +542,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Find the simple interest on Rs. 6000 at 12% per annum for 4 years.",
     options: ["Rs. 3456", "Rs. 2304", "Rs. 2880", "Rs. 4320"],
     answer: 2,
-    explanation: "SI = (6000 × 12 × 4) / 100 = Rs. 2880."
+    explanation: "SI = (6000 x 12 x 4) / 100 = Rs. 2880."
   },
   {
     id: 62,
@@ -558,7 +550,7 @@ const CONSTABLE_MOCK_1 = [
     q: "The average of five numbers is 42. If four of them are 52, 35, 24, and 62, the fifth number is:",
     options: ["57", "33", "41", "37"],
     answer: 3,
-    explanation: "Total = 5 × 42 = 210. Sum of four = 52 + 35 + 24 + 62 = 173. Fifth = 210 - 173 = 37."
+    explanation: "Total = 5 x 42 = 210. Sum of four = 173. Fifth = 210 - 173 = 37."
   },
   {
     id: 63,
@@ -566,7 +558,7 @@ const CONSTABLE_MOCK_1 = [
     q: "A can finish a piece of work in 15 days and B in 10 days. Working together, they will finish it in:",
     options: ["2 days", "3 days", "6 days", "8 days"],
     answer: 2,
-    explanation: "Together = (15 × 10) / (15 + 10) = 150 / 25 = 6 days."
+    explanation: "Together = (15 x 10) / (15 + 10) = 150 / 25 = 6 days."
   },
   {
     id: 64,
@@ -574,15 +566,15 @@ const CONSTABLE_MOCK_1 = [
     q: "The price of an article is first increased by 20% and then decreased by 10%. The net change in its price is:",
     options: ["7% increase", "10% increase", "9% increase", "8% increase"],
     answer: 3,
-    explanation: "Net change = +20 - 10 + (20 × -10)/100 = +10 - 2 = +8% increase."
+    explanation: "Net change = +20 - 10 + (20 x -10)/100 = +8% increase."
   },
   {
     id: 65,
     section: "Numerical & Reasoning",
-    q: "Find the value of 0.7 × 0.7 + 1.6 ÷ 0.4:",
+    q: "Find the value of 0.7 x 0.7 + 1.6 / 0.4:",
     options: ["4.49", "4.69", "4.59", "4.39"],
     answer: 0,
-    explanation: "0.7 × 0.7 = 0.49; 1.6 ÷ 0.4 = 4; 0.49 + 4 = 4.49."
+    explanation: "0.49 + 4 = 4.49."
   },
   {
     id: 66,
@@ -590,15 +582,15 @@ const CONSTABLE_MOCK_1 = [
     q: "The sum of the ages of a father and his son is 44 years. If the father is 3 times as old as the son, the son's age is:",
     options: ["7 years", "15 years", "16 years", "11 years"],
     answer: 3,
-    explanation: "3x + x = 44 => 4x = 44 => x = 11 years."
+    explanation: "3x + x = 44 => x = 11 years."
   },
   {
     id: 67,
     section: "Numerical & Reasoning",
-    q: "Simplify: 45 + 5 × 5 - 12 ÷ 2 = ?",
+    q: "Simplify: 45 + 5 x 5 - 12 / 2 = ?",
     options: ["64", "58", "76", "88"],
     answer: 0,
-    explanation: "By BODMAS: 45 + (5 × 5) - (12 ÷ 2) = 45 + 25 - 6 = 64."
+    explanation: "45 + 25 - 6 = 64."
   },
   {
     id: 68,
@@ -606,7 +598,7 @@ const CONSTABLE_MOCK_1 = [
     q: "The H.C.F. of 30 and 66 is:",
     options: ["6", "3", "4", "8"],
     answer: 0,
-    explanation: "30 = 2 × 3 × 5 and 66 = 2 × 3 × 11; highest common factor is 2 × 3 = 6."
+    explanation: "30 = 2 x 3 x 5 and 66 = 2 x 3 x 11; HCF = 6."
   },
   {
     id: 69,
@@ -636,9 +628,9 @@ const CONSTABLE_MOCK_1 = [
     id: 72,
     section: "Numerical & Reasoning",
     q: "What is the angle between the hour hand and the minute hand of a clock at 10:00?",
-    options: ["42°", "60°", "48°", "90°"],
+    options: ["42 deg", "60 deg", "48 deg", "90 deg"],
     answer: 1,
-    explanation: "At 10:00, the hands are 2 hour divisions apart: 2 × 30° = 60°."
+    explanation: "At 10:00, the hands are 2 hour divisions apart: 2 x 30 deg = 60 deg."
   },
   {
     id: 73,
@@ -654,7 +646,7 @@ const CONSTABLE_MOCK_1 = [
     q: "A man walks 3 km towards the north, then turns left and walks 4 km. How far is he from his starting point?",
     options: ["5 km", "7 km", "2 km", "9 km"],
     answer: 0,
-    explanation: "Right triangle with sides 3 km and 4 km: √(3² + 4²) = √25 = 5 km."
+    explanation: "Right triangle with sides 3 km and 4 km -> distance = 5 km."
   },
   {
     id: 75,
@@ -662,7 +654,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Find the number that completes the analogy: 9 : 19 :: 10 : ?",
     options: ["29", "21", "27", "19"],
     answer: 1,
-    explanation: "Pattern: (n × 2) + 1 -> 9 × 2 + 1 = 19; 10 × 2 + 1 = 21."
+    explanation: "(n x 2) + 1 -> 9 x 2 + 1 = 19; 10 x 2 + 1 = 21."
   },
   {
     id: 76,
@@ -675,7 +667,7 @@ const CONSTABLE_MOCK_1 = [
       "Neither I nor II follows"
     ],
     answer: 0,
-    explanation: "Since all metals are inside conductors and no conductor is an insulator, no metal can be an insulator (Conclusion I follows)."
+    explanation: "Since all metals are conductors and no conductor is an insulator, no metal can be an insulator."
   },
   {
     id: 77,
@@ -683,7 +675,7 @@ const CONSTABLE_MOCK_1 = [
     q: "If the 7th of a month falls on a Saturday, what day will the 22nd of the same month be?",
     options: ["Friday", "Tuesday", "Monday", "Sunday"],
     answer: 3,
-    explanation: "22 - 7 = 15 days = 2 weeks + 1 odd day. Saturday + 1 day = Sunday."
+    explanation: "22 - 7 = 15 days = 2 weeks + 1 day. Saturday + 1 day = Sunday."
   },
   {
     id: 78,
@@ -691,7 +683,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Find the odd one out: 81, 14, 36, 121",
     options: ["81", "14", "36", "121"],
     answer: 1,
-    explanation: "81 (9²), 36 (6²), and 121 (11²) are perfect squares; 14 is not."
+    explanation: "81 (9^2), 36 (6^2), and 121 (11^2) are perfect squares; 14 is not."
   },
   {
     id: 79,
@@ -699,20 +691,18 @@ const CONSTABLE_MOCK_1 = [
     q: "In a class, Monica ranks 7th from the top and 25th from the bottom. How many students are there in the class?",
     options: ["31", "22", "37", "28"],
     answer: 0,
-    explanation: "Total students = 7 + 25 - 1 = 31."
+    explanation: "Total = 7 + 25 - 1 = 31."
   },
   {
     id: 80,
     section: "Numerical & Reasoning",
-    q: "If '+' means '×', '-' means '÷', '×' means '-' and '÷' means '+', then 18 ÷ 6 - 6 × 9 + 1 = ?",
+    q: "If '+' means 'x', '-' means '/', 'x' means '-' and '/' means '+', then 18 / 6 - 6 x 9 + 1 = ?",
     options: ["6", "11", "7", "10"],
     answer: 3,
-    explanation: "Replacing signs: 18 + 6 ÷ 6 - 9 × 1 = 18 + 1 - 9 = 10."
+    explanation: "18 + (6 / 6) - (9 x 1) = 18 + 1 - 9 = 10."
   },
 
-  // ==========================================
   // SECTION E: BASIC CONCEPTS OF COMPUTERS & GENERAL SCIENCE (Q81 - Q100)
-  // ==========================================
   {
     id: 81,
     section: "Computer Awareness",
@@ -727,7 +717,7 @@ const CONSTABLE_MOCK_1 = [
     q: "What is the default file extension of a Microsoft Word document from MS Word 2007 onwards?",
     options: [".doc", ".docx", ".txt", ".rtf"],
     answer: 1,
-    explanation: "MS Word 2007 introduced the XML-based '.docx' format as default."
+    explanation: "MS Word 2007 introduced '.docx' as the default format."
   },
   {
     id: 83,
@@ -743,7 +733,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which electronic component was primarily used in third-generation computers?",
     options: ["Vacuum tubes", "Transistors", "Integrated Circuits (ICs)", "Microprocessors"],
     answer: 2,
-    explanation: "1st gen: Vacuum tubes; 2nd gen: Transistors; 3rd gen: Integrated Circuits (ICs); 4th gen: Microprocessors."
+    explanation: "1st gen: Vacuum tubes; 2nd gen: Transistors; 3rd gen: Integrated Circuits; 4th gen: Microprocessors."
   },
   {
     id: 85,
@@ -751,7 +741,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which of the following protects a computer network from unauthorized access?",
     options: ["Firewall", "Modem", "Compiler", "Spooler"],
     answer: 0,
-    explanation: "A firewall filters incoming and outgoing network traffic to block unauthorized access."
+    explanation: "A firewall filters network traffic to block unauthorized access."
   },
   {
     id: 86,
@@ -767,7 +757,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Where is the BIOS (Basic Input/Output System) stored in a computer?",
     options: ["RAM", "ROM / Flash EEPROM on the motherboard", "Cache memory", "Hard disk drive"],
     answer: 1,
-    explanation: "BIOS firmware is stored in non-volatile ROM/EEPROM memory on the motherboard."
+    explanation: "BIOS firmware is stored in non-volatile ROM/EEPROM on the motherboard."
   },
   {
     id: 88,
@@ -780,7 +770,7 @@ const CONSTABLE_MOCK_1 = [
       "A method of cooling the CPU"
     ],
     answer: 1,
-    explanation: "Phishing uses deceptive messages or fake websites to trick users into revealing sensitive credentials."
+    explanation: "Phishing uses deceptive messages or fake websites to steal credentials."
   },
   {
     id: 89,
@@ -801,7 +791,7 @@ const CONSTABLE_MOCK_1 = [
       "The bottom-right cell of the sheet"
     ],
     answer: 1,
-    explanation: "The active cell is the currently selected cell receiving keyboard input, shown in the Name Box."
+    explanation: "The active cell is the currently selected cell receiving input."
   },
   {
     id: 91,
@@ -809,7 +799,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which keyboard shortcut is used to 'Undo' the last action in Windows applications?",
     options: ["Ctrl + Y", "Ctrl + Z", "Ctrl + X", "Ctrl + U"],
     answer: 1,
-    explanation: "Ctrl + Z undoes the previous action; Ctrl + Y redoes it."
+    explanation: "Ctrl + Z undoes the last action; Ctrl + Y redoes it."
   },
   {
     id: 92,
@@ -838,7 +828,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which key on the keyboard is commonly used to refresh the active webpage in a browser?",
     options: ["F1", "F2", "F5", "F12"],
     answer: 2,
-    explanation: "F5 refreshes/reloads the current window or browser tab."
+    explanation: "F5 refreshes/reloads the current browser page."
   },
   {
     id: 95,
@@ -854,7 +844,7 @@ const CONSTABLE_MOCK_1 = [
     q: "Which vitamin is synthesized in the human skin upon exposure to sunlight?",
     options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
     answer: 3,
-    explanation: "Ultraviolet-B rays from sunlight trigger Vitamin D synthesis in the skin."
+    explanation: "Sunlight exposure triggers Vitamin D synthesis in the skin."
   },
   {
     id: 97,
@@ -862,7 +852,7 @@ const CONSTABLE_MOCK_1 = [
     q: "What is the SI unit of electric current?",
     options: ["Volt", "Ohm", "Ampere", "Watt"],
     answer: 2,
-    explanation: "Ampere (A) is the SI base unit of electric current."
+    explanation: "Ampere (A) is the SI unit of electric current."
   },
   {
     id: 98,
@@ -870,15 +860,15 @@ const CONSTABLE_MOCK_1 = [
     q: "Which gas is primarily responsible for the greenhouse effect and global warming?",
     options: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"],
     answer: 2,
-    explanation: "Carbon dioxide (CO2) is the primary anthropogenic greenhouse gas trapping heat in the atmosphere."
+    explanation: "Carbon dioxide (CO2) is the primary greenhouse gas driving warming."
   },
   {
     id: 99,
     section: "General Knowledge",
-    q: "Which famous pass connects the Kashmir Valley with the Ladakh region via the Srinagar–Leh highway?",
+    q: "Which famous pass connects the Kashmir Valley with the Ladakh region via the Srinagar-Leh highway?",
     options: ["Banihal Pass", "Zoji La", "Rohtang Pass", "Nathu La"],
     answer: 1,
-    explanation: "Zoji La connects the Kashmir Valley (Sonamarg) with Drass/Kargil in Ladakh."
+    explanation: "Zoji La connects the Kashmir Valley with Ladakh."
   },
   {
     id: 100,
@@ -886,6 +876,6 @@ const CONSTABLE_MOCK_1 = [
     q: "Who is the ex-officio Chairman of the Rajya Sabha in India?",
     options: ["President of India", "Prime Minister of India", "Vice President of India", "Speaker of Lok Sabha"],
     answer: 2,
-    explanation: "Under Article 64 of the Constitution, the Vice President of India is the ex-officio Chairman of the Rajya Sabha."
+    explanation: "Under Article 64, the Vice President of India is the ex-officio Chairman of the Rajya Sabha."
   }
 ];
